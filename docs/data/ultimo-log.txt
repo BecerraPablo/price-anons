@@ -2,16 +2,22 @@ Consultando el portal oficial...
   intento 1/2 falló: curl: (22) The requested URL returned error: 403
   intento 2/2 falló: curl: (22) The requested URL returned error: 403
   el portal oficial no responde (curl: (22) The requested URL returned error: 403); uso el espejo
-Espejo: 2026-11-29  f8e75128-515a-436e-bf8d-5c63a62f2005-revID-0f7aeb56-9ef9-4598-b324-14c25820f2f5-sepa_domingo.zip-repackaged.tar.zst
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/f8e75128-515a-436e-bf8d-5c63a62f2005-revID-0f7aeb56-9ef9-4598-b324-14c25820f2f5-sepa_domingo.zip-repackaged.tar.zst
-  listo: 64 MB
-  16 carpetas con CSV y 1 zips en el paquete
+Espejo: 2026-11-30  0a9069a9-06e8-4f98-874d-da5578693290-revID-f0d50f34-01cf-4de7-9d46-a4cf29a0b380-sepa_lunes.zip-repackaged.tar.zst
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/0a9069a9-06e8-4f98-874d-da5578693290-revID-f0d50f34-01cf-4de7-9d46-a4cf29a0b380-sepa_lunes.zip-repackaged.tar.zst
+  listo: 61 MB
+  15 carpetas con CSV y 1 zips en el paquete
   cadena encontrada
   sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
   sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1030258
-  productos de la sucursal: 5836  descartados: 51
-  historial: 0 cambios de precio registrados
-OK: 5836 productos guardados (2026-11-29)
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1024020
+  productos de la sucursal: 5840  descartados: 53
+  historial: 745 cambios de precio registrados
+OK: 5840 productos guardados (2026-11-30)
 
-Las fotos ya se buscaron hoy; no se repite.
+Productos: 5840 · con foto: 5093 · a buscar hoy: 272 sin foto + 446 para refrescar
+  100/400 · encontradas 64
+  200/400 · encontradas 64
+  300/400 · encontradas 94
+  400/400 · encontradas 194
+Hoy: 194 encontradas de 400 búsquedas, 6 fotos cambiaron (2229 s, 0 errores de red)
+Cobertura total: 5159 de 5840 (88%)
