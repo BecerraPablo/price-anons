@@ -14,13 +14,7 @@ Descargando https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621f
   sucursales encontradas: 1
   productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1025902
   productos de la sucursal: 5893  descartados: 53
-  historial: 301 cambios de precio registrados
+  historial: 0 cambios de precio registrados
 OK: 5893 productos guardados (2026-12-02)
 
-Productos: 5893 · con foto: 5067 · a buscar hoy: 171 sin foto + 641 para refrescar
-  100/400 · encontradas 91
-  200/400 · encontradas 170
-  300/400 · encontradas 270
-  400/400 · encontradas 369
-Hoy: 369 encontradas de 400 búsquedas, 26 fotos cambiaron (1239 s, 0 errores de red)
-Cobertura total: 5208 de 5893 (88%)
+Las fotos ya se buscaron hoy; no se repite.
