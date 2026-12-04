@@ -17,4 +17,10 @@ Descargando https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621f
   historial: 0 cambios de precio registrados
 OK: 5843 productos guardados (2026-12-03)
 
-Las fotos ya se buscaron hoy; no se repite.
+Productos: 5843 · con foto: 5169 · a buscar hoy: 18 sin foto + 648 para refrescar
+  100/400 · encontradas 82
+  200/400 · encontradas 182
+  300/400 · encontradas 282
+  400/400 · encontradas 382
+Hoy: 382 encontradas de 400 búsquedas, 37 fotos cambiaron (1130 s, 0 errores de red)
+Cobertura total: 5169 de 5843 (88%)
