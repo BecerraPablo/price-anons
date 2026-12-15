@@ -1,26 +1,20 @@
 Consultando el portal oficial...
+  recurso: 2026-12-15  Precios SEPA Minoristas martes, 2026-12-15
   recurso: 2026-12-14  Precios SEPA Minoristas lunes, 2026-12-14
   recurso: 2026-12-13  Precios SEPA Minoristas domingo, 2026-12-13
   recurso: 2026-12-12  Precios SEPA Minoristas sabado, 2026-12-12
   recurso: 2026-12-11  Precios SEPA Minoristas viernes, 2026-12-11
   recurso: 2026-12-10  Precios SEPA Minoristas jueves, 2026-12-10
   recurso: 2026-12-09  Precios SEPA Minoristas miercoles, 2026-12-09
-  recurso: 2026-12-08  Precios SEPA Minoristas martes, 2026-12-08
-Descargando https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621fe9b1d0b5/resource/0a9069a9-06e8-4f98-874d-da5578693290/download/sepa_lunes.zip
-  listo: 323 MB
-  16 zips internos en sepa.zip
+Descargando https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621fe9b1d0b5/resource/9dc06241-cc83-44f4-8e25-c9b1636b8bc8/download/sepa_martes.zip
+  listo: 310 MB
+  17 zips internos en sepa.zip
   cadena encontrada
   sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
   sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1013218
-  productos de la sucursal: 5815  descartados: 50
-  historial: 0 cambios de precio registrados
-OK: 5815 productos guardados (2026-12-14)
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1016030
+  productos de la sucursal: 5754  descartados: 49
+  historial: 167 cambios de precio registrados
+OK: 5754 productos guardados (2026-12-15)
 
-Productos: 5815 · con foto: 5121 · a buscar hoy: 281 sin foto + 461 para refrescar
-  100/400 · encontradas 4
-  200/400 · encontradas 15
-  300/400 · encontradas 37
-  400/400 · encontradas 137
-Hoy: 137 encontradas de 400 búsquedas, 7 fotos cambiaron (2742 s, 0 errores de red)
-Cobertura total: 5139 de 5815 (88%)
+Las fotos ya se buscaron hoy; no se repite.
