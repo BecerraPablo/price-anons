@@ -9,6 +9,8 @@ Buscador de precios de una sucursal de supermercado, con datos abiertos de
 - Buscá `$1500` para ver todo lo que cuesta hasta ese monto.
 - "% Promos" muestra solo productos en promoción. Cada tarjeta muestra el precio por
   kg / l / unidad (calculado de la presentación) y "Ordenar por kg / l" ordena por eso.
+- Historial por producto: gráfico con el monto de cada precio nuevo, vista en grande,
+  períodos (1 semana, 1 mes, 2 meses…) y mayor y menor precio histórico con su fecha.
 - Lista de compras con cantidad, % de descuento y precio editable por producto, % general
   y presupuesto. Favoritos con ★. Se guardan en el navegador; "Pasar a otro dispositivo"
   genera un enlace que los copia a otro celular o PC.

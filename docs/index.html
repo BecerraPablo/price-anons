@@ -93,9 +93,37 @@ dialog::backdrop{background:rgba(10,16,12,.55)}
 .eanrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .eanrow code{font-family:var(--mono);font-size:1.05rem;letter-spacing:.06em}
 .btn{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer}
-.hist h3{margin:0 0 6px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.hist svg{width:100%;height:auto;display:block}
-.hist .note{font-size:.75rem;color:var(--muted);font-family:var(--mono)}
+.hist,.gsheet{min-width:0}
+.hist h3,.gsheet h3{margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hist{display:flex;flex-direction:column;gap:8px}
+.hh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.note,.lec{font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+.lec{min-height:2.8em}.lec b{color:var(--fg);font-size:.95rem}
+.res{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:.85rem;font-weight:600}
+.graf{min-width:0;overflow:hidden}
+.graf svg{display:block;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.graf .gl{stroke:var(--line)}
+.graf text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.graf .et{fill:var(--fg);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.graf .et.act{fill:var(--accent)}
+.graf .pt{fill:var(--accent);stroke:var(--card);stroke-width:1.5}
+.graf .cur line{stroke:var(--fg);stroke-dasharray:3 3}
+.graf .cur circle{fill:var(--tag);stroke:var(--fg);stroke-width:1.5}
+.ext{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ext div{display:flex;flex-direction:column;min-width:0}
+.ext span{font-size:.75rem;color:var(--muted)}
+.ext b{font-family:var(--mono);font-size:1.1rem}
+.ext small{font-size:.75rem;color:var(--muted)}
+#dlgG{width:min(1100px,100%);max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:auto}
+@media (min-width:640px){#dlgG{height:auto;max-height:94vh;border-radius:16px}}
+.gsheet{display:flex;flex-direction:column;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.gsheet .head{display:flex;gap:12px;align-items:flex-start}
+.gsheet h2{margin:0;font-size:1.05rem;line-height:1.3}
+.gsheet .close{margin-left:auto;border:0;background:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1;padding:2px 6px}
+.camb{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.camb td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.camb td:nth-child(n+2){text-align:right}
+.camb td:nth-child(2){font-weight:600}
 .notfound{font-size:.9rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .12s}.card:active{transform:scale(.98)}}
 
@@ -172,6 +200,8 @@ body.con-barra main .wrap{padding-bottom:96px}
 </main>
 
 <button class="bar" id="bar" hidden></button>
+
+<dialog id="dlgG" aria-labelledby="gtitle"><div class="gsheet" id="gsheet"></div></dialog>
 
 <dialog id="dlg" aria-labelledby="dtitle">
   <div class="sheet" id="sheet"></div>
@@ -299,7 +329,7 @@ async function load(){
     $('#sucs').hidden = false;
     $('#sucs').innerHTML = DATA.sucursales.map(s=>`<button class="chip" data-s="${esc(s.id)}" aria-pressed="${s.id===sucActiva}">Sucursal ${esc(s.id)}</button>`).join('');
     $('#sucs').onclick = e=>{const b=e.target.closest('.chip');if(!b)return;sucActiva=b.dataset.s;
-      document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===sucActiva));search()};
+      document.querySelectorAll('#sucs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===sucActiva));search()};
   }
   search();
   pintarBarra();
@@ -449,39 +479,139 @@ $('#dlg').addEventListener('close',()=>{
 });
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 
-async function drawHistory(p){
-  const box = $('#hist'); if(!box) return;
-  if(!HIST){
-    try{HIST = await (await fetch('data/historial.json',{cache:'no-cache'})).json()}catch{HIST={}}
-  }
-  const serie = (HIST[`${p.s}-${p.e}`]||[]).slice();
-  if(serie.length<2){
-    box.innerHTML = `<h3>Historial</h3><div class="note">${serie.length?'Sin cambios de precio desde '+serie[0][0]:'Sin historial todavía'}</div>`;
-    return;
-  }
-  // extender hasta hoy con el último precio
-  if(DATA?.fecha && serie[serie.length-1][0]!==DATA.fecha) serie.push([DATA.fecha, serie[serie.length-1][1]]);
-  const W=520,H=150,pl=8,pr=8,pt=14,pb=22;
-  const t = serie.map(s=>new Date(s[0]+'T12:00:00').getTime());
-  const v = serie.map(s=>s[1]);
-  const t0=t[0],t1=t[t.length-1]||t0+1, vmin=Math.min(...v), vmax=Math.max(...v), span=(vmax-vmin)||vmax*0.1||1;
-  const X=x=>pl+(W-pl-pr)*((x-t0)/((t1-t0)||1)), Y=y=>pt+(H-pt-pb)*(1-(y-(vmin-span*.1))/(span*1.2));
-  let d=''; serie.forEach((s,i)=>{const x=X(t[i]),y=Y(v[i]); d+= i? `H${x.toFixed(1)}V${y.toFixed(1)}`:`M${x.toFixed(1)},${y.toFixed(1)}`});
-  const area = d+`V${H-pb}H${X(t0).toFixed(1)}Z`;
-  const lx=X(t[t.length-1]), ly=Y(v[v.length-1]);
-  const fd = s=>new Date(s+'T12:00:00').toLocaleDateString('es-AR',{day:'numeric',month:'short'});
-  const diff = v[v.length-1]-v[0], pct = v[0]?(diff/v[0]*100):0;
-  box.innerHTML = `<h3>Historial</h3>
-  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del precio">
-    <line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/>
-    <path d="${area}" fill="var(--accent)" fill-opacity=".12"/>
-    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/>
-    <circle cx="${lx}" cy="${ly}" r="4" fill="var(--accent)"/>
-    <text x="${pl}" y="${H-6}" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${fd(serie[0][0])}</text>
-    <text x="${W-pr}" y="${H-6}" font-size="11" fill="var(--muted)" text-anchor="end" font-family="IBM Plex Mono,monospace">${fd(serie[serie.length-1][0])}</text>
-  </svg>
-  <div class="note">${fmt.format(v[0])} → ${fmt.format(v[v.length-1])} (${diff>=0?'+':''}${pct.toFixed(1)}%) · ${serie.length-1} cambio${serie.length-1===1?'':'s'}</div>`;
+/* ---------- historial de precios ---------- */
+const DIA = 864e5;
+const aT = f => new Date(f+'T12:00:00').getTime();
+const fmtC = n => fmt.format(n).replace(/,00$/,'');
+const fechaC = t => new Date(t).toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace(/ de /g,' ').replace('.','');
+const fechaL = t => new Date(t).toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'numeric'}).replace(/ de /g,' ').replace('.','');
+const RANGOS = [['7','1 semana'],['30','1 mes'],['60','2 meses'],['90','3 meses'],['180','6 meses'],['365','1 año'],['todo','Todo']];
+let rango = leer('pa-rango','todo');
+
+async function cargarHist(){
+  if(!HIST){ try{HIST = await (await fetch('data/historial.json',{cache:'no-cache'})).json()}catch{HIST=null} }
+  return HIST||{};
 }
+/* tramos: cada precio con el día en que empezó y el día en que dejó de regir */
+function tramosDe(p){
+  const s = HIST?.[`${p.s}-${p.e}`]||[], fin = aT(DATA.fecha);
+  return s.map((x,i)=>({d:aT(x[0]), h: i<s.length-1 ? aT(s[i+1][0]) : Math.max(fin,aT(x[0])), v:x[1], ult:i===s.length-1}));
+}
+function rangosDisponibles(tr){
+  const dias = (tr[tr.length-1].h-tr[0].d)/DIA;
+  return RANGOS.filter(([k])=>k==='todo'||+k<dias);
+}
+function rangoActivo(tr){ return rangosDisponibles(tr).some(([k])=>k===rango) ? rango : 'todo'; }
+function recortar(tr){
+  const r = rangoActivo(tr), fin = tr[tr.length-1].h, ini = r==='todo' ? tr[0].d : fin-r*DIA;
+  return tr.filter(x=>x.h>ini||x.ult).map(x=>({...x, cambio:x.d>ini||r==='todo', d:Math.max(x.d,ini)}));
+}
+function chipsRango(tr){
+  const r = rangoActivo(tr);
+  return `<div class="chips rangos">${rangosDisponibles(tr).map(([k,n])=>`<button class="chip" data-r="${k}" aria-pressed="${k===r}">${n}</button>`).join('')}</div>`;
+}
+/* mayor y menor de todo el historial; si se repitió, la vez más reciente */
+function extremo(tr,mayor){
+  const v = (mayor?Math.max:Math.min)(...tr.map(x=>x.v));
+  const x = tr.filter(y=>y.v===v).pop();
+  const cuando = x.ult ? `desde el ${fechaL(x.d)} (precio actual)` : (x.h-x.d<=DIA*1.5 ? `el ${fechaL(x.d)}` : `del ${fechaC(x.d)} al ${fechaL(x.h-DIA)}`);
+  return {v,cuando};
+}
+function extremosHTML(tr){
+  const a=extremo(tr,true), b=extremo(tr,false);
+  return `<div class="ext"><div><span>Mayor histórico</span><b class="mal">${fmtC(a.v)}</b><small>${a.cuando}</small></div>
+    <div><span>Menor histórico</span><b class="ok">${fmtC(b.v)}</b><small>${b.cuando}</small></div></div>`;
+}
+const deltaTxt = (a,b)=>{const q=(b-a)/a*100;return `${b>=a?'+':'−'}${fmtC(Math.abs(b-a))} (${b>=a?'+':'−'}${Math.abs(q).toFixed(1).replace('.',',')}%)`};
+function resumenHTML(vis){
+  const a=vis[0].v,b=vis[vis.length-1].v,n=vis.filter((x,i)=>i&&x.cambio).length;
+  if(!n) return `<span>Sin cambios en este período</span>`;
+  return `<span class="${b>a?'mal':b<a?'ok':''}">${b===a?'Mismo precio que al inicio':deltaTxt(a,b)}</span><span>${n} cambio${n===1?'':'s'}</span>`;
+}
+function marcasY(min,max,n){
+  const bruto=(max-min)/n, m=10**Math.floor(Math.log10(bruto)), paso=[1,2,2.5,5,10].map(k=>k*m).find(k=>k>=bruto);
+  const r=[]; for(let y=Math.ceil(min/paso)*paso;y<=max+paso*1e-6;y+=paso) r.push(y); return r;
+}
+/* dibuja en píxeles reales, así los textos no se achican ni se deforman */
+function dibujar(box,tr,H){
+  const vis=recortar(tr), W=Math.max(260,Math.floor(box.clientWidth));
+  const t0=vis[0].d, t1=Math.max(vis[vis.length-1].h,t0+DIA);
+  const vs=vis.map(x=>x.v), mn=Math.min(...vs), mx=Math.max(...vs), pad=(mx-mn)*.22||mx*.08||1;
+  const y0=Math.max(0,mn-pad), y1=mx+pad;
+  const ys=marcasY(y0,y1,H>280?6:3), eje=n=>fmtC(n);
+  const pl=Math.max(...ys.map(y=>eje(y).length))*6.7+8, pr=12, pt=10, pb=24;
+  const X=t=>pl+(W-pl-pr)*(t-t0)/(t1-t0), Y=v=>pt+(H-pt-pb)*(1-(v-y0)/(y1-y0));
+  let d='';
+  vis.forEach((x,i)=>{d+=(i?`V${Y(x.v).toFixed(1)}`:`M${X(x.d).toFixed(1)},${Y(x.v).toFixed(1)}`)+`H${X(x.h).toFixed(1)}`});
+  if(vis.length===1&&vis[0].h<=vis[0].d) d+=`H${W-pr}`;
+  let g=ys.map(y=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(y)}" y2="${Y(y)}" class="gl"/><text x="${pl-6}" y="${Y(y)+4}" text-anchor="end" class="ax">${eje(y)}</text>`).join('');
+  const nx=Math.max(1,Math.min(Math.floor((W-pl)/85),Math.round((t1-t0)/DIA)));
+  for(let i=0;i<=nx;i++){const t=t0+(t1-t0)*i/nx;g+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i===0?'start':i===nx?'end':'middle'}" class="ax">${fechaC(t)}</text>`}
+  // un punto por cada precio nuevo, con su monto; si no entran todos, primero actual, mayor y menor
+  const puntos=vis.map((x,i)=>({x:X(x.d),y:Y(x.v),v:x.v,i,sube:i?x.v>vis[i-1].v:true}));
+  const iMx=vs.lastIndexOf(mx), iMn=vs.lastIndexOf(mn), ult=vis.length-1;
+  const orden=[...new Set([ult,iMx,iMn,...puntos.map(p=>p.i).reverse()])];
+  const usados=[]; let et='', sinLugar=0;
+  for(const i of orden){
+    const p=puntos[i], txt=fmtC(p.v), w=txt.length*7+4;
+    const lx=Math.min(Math.max(p.x-(i===ult&&i?w/4:w/2),pl+2),W-pr-w+8);
+    const pos=(p.sube?[-20,8]:[8,-20]).map(dy=>[lx,p.y+dy,w,14]).find(r=>r[1]>=0&&r[1]+14<=H-pb&&!usados.some(u=>r[0]<u[0]+u[2]&&u[0]<r[0]+r[2]&&r[1]<u[1]+u[3]&&u[1]<r[1]+r[3]));
+    if(!pos){sinLugar++;continue}
+    usados.push(pos);
+    et+=`<text x="${pos[0]+2}" y="${pos[1]+11}" class="et${i===ult?' act':''}">${txt}</text>`;
+  }
+  const dots=puntos.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${p.i===ult?4.5:3.5}" class="pt"/>`).join('');
+  box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del precio">${g}
+    <path d="${d}V${H-pb}H${pl}Z" fill="var(--accent)" fill-opacity=".1"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    ${dots}${et}<g class="cur" visibility="hidden"><line y1="${pt}" y2="${H-pb}"/><circle r="5.5"/></g></svg>`;
+  const svg=box.firstElementChild, cur=svg.querySelector('.cur'), lec=box.nextElementSibling;
+  const base='Tocá o deslizá sobre el gráfico para ver el precio de cada día.'+(sinLugar&&H<280?' En grande se ven más montos.':'');
+  lec.textContent=base;
+  const mover=e=>{
+    const px=Math.min(Math.max(e.clientX-svg.getBoundingClientRect().left,pl),W-pr);
+    const dia=Math.min(t1,t0+Math.round((px-pl)/(W-pl-pr)*(t1-t0)/DIA)*DIA);
+    const x=vis.filter(q=>q.d<=dia+DIA/4).pop()||vis[0], cx=X(dia);
+    cur.setAttribute('visibility','visible');
+    cur.children[0].setAttribute('x1',cx);cur.children[0].setAttribute('x2',cx);
+    cur.children[1].setAttribute('cx',cx);cur.children[1].setAttribute('cy',Y(x.v));
+    lec.innerHTML=`<b>${fechaL(dia)}: ${fmt.format(x.v)}</b>`;
+  };
+  svg.onpointerdown=mover; svg.onpointermove=mover;
+  svg.onpointerleave=e=>{if(e.pointerType==='mouse'){cur.setAttribute('visibility','hidden');lec.textContent=base}};
+}
+function conRangos(cont,alCambiar){
+  cont.querySelector('.rangos').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;
+    rango=b.dataset.r;guardar('pa-rango',rango);alCambiar()};
+}
+let histActual=null;
+async function drawHistory(p){
+  histActual=p;
+  await cargarHist();
+  const box=$('#hist'); if(!box||histActual!==p) return;
+  const tr=tramosDe(p);
+  if(!tr.length){box.innerHTML='<h3>Historial</h3><div class="note">Sin historial todavía</div>';return}
+  box.innerHTML=`<div class="hh"><h3>Historial</h3><button class="btn" id="hgrande">Ver en grande</button></div>
+    ${chipsRango(tr)}<div class="res">${resumenHTML(recortar(tr))}</div><div class="graf"></div><div class="lec"></div>${extremosHTML(tr)}`;
+  dibujar(box.querySelector('.graf'),tr,190);
+  conRangos(box,()=>drawHistory(p));
+  $('#hgrande').onclick=()=>abrirGrande(p);
+}
+function abrirGrande(p){
+  const tr=tramosDe(p), vis=recortar(tr), dlg=$('#dlgG');
+  const filas=tr.map((x,i)=>({x,prev:tr[i-1]})).filter(({x})=>vis.some(v=>v.cambio&&v.d===x.d)).reverse();
+  $('#gsheet').innerHTML=`<div class="head"><h2 id="gtitle">${esc(p.d)}</h2><button class="close" id="gclose" aria-label="Cerrar">×</button></div>
+    ${chipsRango(tr)}<div class="res">${resumenHTML(vis)}</div><div class="graf"></div><div class="lec"></div>${extremosHTML(tr)}
+    <h3>Precios registrados</h3>
+    ${filas.length?`<table class="camb"><tbody>${filas.map(({x,prev})=>`<tr><td>${fechaL(x.d)}</td><td>${fmt.format(x.v)}</td><td class="${prev?(x.v>prev.v?'mal':'ok'):''}">${prev?deltaTxt(prev.v,x.v):'primer registro'}</td></tr>`).join('')}</tbody></table>`:'<div class="note">Ningún precio nuevo en este período.</div>'}`;
+  if(!dlg.open) dlg.showModal();
+  const pintar=()=>dibujar($('#gsheet .graf'),tr,Math.max(230,Math.min(560,Math.round(innerHeight*.5))));
+  pintar(); dlg._pintar=pintar;
+  $('#gclose').onclick=()=>dlg.close();
+  conRangos($('#gsheet'),()=>abrirGrande(p));
+}
+$('#dlgG').addEventListener('close',()=>{if(histActual&&$('#dlg').open)drawHistory(histActual)});
+addEventListener('resize',()=>{ if($('#dlgG').open) $('#dlgG')._pintar?.(); else if($('#dlg').open&&histActual&&$('#hist')) drawHistory(histActual); });
+
 
 function refrescarTarjeta(e){
   document.querySelectorAll(`.card[data-e="${e}"]`).forEach(c=>{
