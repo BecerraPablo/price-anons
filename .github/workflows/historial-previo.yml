@@ -1,0 +1,49 @@
+name: Completar historial previo
+
+on:
+  schedule:
+    # De a pocos paquetes, lejos del horario de la actualización diaria.
+    - cron: "17 9 * * *"
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+    inputs:
+      cantidad:
+        description: "Semanas a procesar"
+        required: false
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-precios
+  cancel-in-progress: false
+
+jobs:
+  historial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Procesar semanas anteriores
+        env:
+          CADENA: ${{ secrets.CADENA }}
+          LOCALIDAD: ${{ secrets.LOCALIDAD }}
+          POR_CORRIDA: ${{ github.event.inputs.cantidad }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          python scripts/historial_previo.py 2>&1 | tee docs/data/historial-previo-log.txt
+
+      - name: Guardar cambios
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || { git commit -m "Historial previo"; git pull --rebase -q; git push; }

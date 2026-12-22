@@ -101,6 +101,8 @@ dialog::backdrop{background:rgba(10,16,12,.55)}
 .lec{min-height:2.8em}.lec b{color:var(--fg);font-size:.95rem}
 .res{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:.85rem;font-weight:600}
 .graf{min-width:0;overflow:hidden}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:380px}
+.fechas .fld,.fechas input{min-width:0}
 .graf svg{display:block;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .graf .gl{stroke:var(--line)}
 .graf text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
@@ -485,8 +487,9 @@ const aT = f => new Date(f+'T12:00:00').getTime();
 const fmtC = n => fmt.format(n).replace(/,00$/,'');
 const fechaC = t => new Date(t).toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace(/ de /g,' ').replace('.','');
 const fechaL = t => new Date(t).toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'numeric'}).replace(/ de /g,' ').replace('.','');
-const RANGOS = [['7','1 semana'],['30','1 mes'],['60','2 meses'],['90','3 meses'],['180','6 meses'],['365','1 año'],['todo','Todo']];
-let rango = leer('pa-rango','todo');
+const RANGOS = [['7','Semana'],['30','Mes'],['180','6 meses'],['365','Año'],['todo','Todo']];
+let rango = leer('pa-rango','todo'), libre = null; // libre: [desde, hasta] elegido a mano
+const iso = t => {const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 
 async function cargarHist(){
   if(!HIST){ try{HIST = await (await fetch('data/historial.json',{cache:'no-cache'})).json()}catch{HIST=null} }
@@ -501,10 +504,12 @@ function rangosDisponibles(tr){
   const dias = (tr[tr.length-1].h-tr[0].d)/DIA;
   return RANGOS.filter(([k])=>k==='todo'||+k<dias);
 }
-function rangoActivo(tr){ return rangosDisponibles(tr).some(([k])=>k===rango) ? rango : 'todo'; }
+function rangoActivo(tr){ if(libre) return 'libre'; return rangosDisponibles(tr).some(([k])=>k===rango) ? rango : 'todo'; }
 function recortar(tr){
-  const r = rangoActivo(tr), fin = tr[tr.length-1].h, ini = r==='todo' ? tr[0].d : fin-r*DIA;
-  return tr.filter(x=>x.h>ini||x.ult).map(x=>({...x, cambio:x.d>ini||r==='todo', d:Math.max(x.d,ini)}));
+  const r = rangoActivo(tr), ult = tr[tr.length-1].h;
+  let ini = r==='todo' ? tr[0].d : ult-r*DIA, fin = ult;
+  if(r==='libre'){ ini=Math.max(tr[0].d,libre[0]); fin=Math.min(ult,libre[1]); if(fin<=ini){ini=tr[0].d;fin=ult} }
+  return tr.filter(x=>x.d<=fin&&(x.h>ini||x.ult)).map(x=>({...x, cambio:x.d>ini||ini===tr[0].d, d:Math.max(x.d,ini), h:Math.min(x.h,fin)}));
 }
 function chipsRango(tr){
   const r = rangoActivo(tr);
@@ -545,17 +550,18 @@ function dibujar(box,tr,H){
   vis.forEach((x,i)=>{d+=(i?`V${Y(x.v).toFixed(1)}`:`M${X(x.d).toFixed(1)},${Y(x.v).toFixed(1)}`)+`H${X(x.h).toFixed(1)}`});
   if(vis.length===1&&vis[0].h<=vis[0].d) d+=`H${W-pr}`;
   let g=ys.map(y=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(y)}" y2="${Y(y)}" class="gl"/><text x="${pl-6}" y="${Y(y)+4}" text-anchor="end" class="ax">${eje(y)}</text>`).join('');
+  const ejeX=t1-t0>300*DIA ? t=>new Date(t).toLocaleDateString('es-AR',{month:'short',year:'2-digit'}).replace(/ de /g,' ').replace('.','') : fechaC;
   const nx=Math.max(1,Math.min(Math.floor((W-pl)/85),Math.round((t1-t0)/DIA)));
-  for(let i=0;i<=nx;i++){const t=t0+(t1-t0)*i/nx;g+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i===0?'start':i===nx?'end':'middle'}" class="ax">${fechaC(t)}</text>`}
+  for(let i=0;i<=nx;i++){const t=t0+(t1-t0)*i/nx;g+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i===0?'start':i===nx?'end':'middle'}" class="ax">${ejeX(t)}</text>`}
   // un punto por cada precio nuevo, con su monto; si no entran todos, primero actual, mayor y menor
   const puntos=vis.map((x,i)=>({x:X(x.d),y:Y(x.v),v:x.v,i,sube:i?x.v>vis[i-1].v:true}));
   const iMx=vs.lastIndexOf(mx), iMn=vs.lastIndexOf(mn), ult=vis.length-1;
   const orden=[...new Set([ult,iMx,iMn,...puntos.map(p=>p.i).reverse()])];
-  const usados=[]; let et='', sinLugar=0;
+  const usados=[], aire=puntos.length>14?10:0; let et='', sinLugar=0;
   for(const i of orden){
     const p=puntos[i], txt=fmtC(p.v), w=txt.length*7+4;
     const lx=Math.min(Math.max(p.x-(i===ult&&i?w/4:w/2),pl+2),W-pr-w+8);
-    const pos=(p.sube?[-20,8]:[8,-20]).map(dy=>[lx,p.y+dy,w,14]).find(r=>r[1]>=0&&r[1]+14<=H-pb&&!usados.some(u=>r[0]<u[0]+u[2]&&u[0]<r[0]+r[2]&&r[1]<u[1]+u[3]&&u[1]<r[1]+r[3]));
+    const pos=(p.sube?[-20,8]:[8,-20]).map(dy=>[lx,p.y+dy,w,14]).find(r=>r[1]>=0&&r[1]+14<=H-pb&&!usados.some(u=>r[0]<u[0]+u[2]+aire&&u[0]<r[0]+r[2]+aire&&r[1]<u[1]+u[3]+aire&&u[1]<r[1]+r[3]+aire));
     if(!pos){sinLugar++;continue}
     usados.push(pos);
     et+=`<text x="${pos[0]+2}" y="${pos[1]+11}" class="et${i===ult?' act':''}">${txt}</text>`;
@@ -581,10 +587,11 @@ function dibujar(box,tr,H){
 }
 function conRangos(cont,alCambiar){
   cont.querySelector('.rangos').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;
-    rango=b.dataset.r;guardar('pa-rango',rango);alCambiar()};
+    libre=null;rango=b.dataset.r;guardar('pa-rango',rango);alCambiar()};
 }
 let histActual=null;
 async function drawHistory(p){
+  if(histActual?.e!==p.e) libre=null;
   histActual=p;
   await cargarHist();
   const box=$('#hist'); if(!box||histActual!==p) return;
@@ -600,7 +607,11 @@ function abrirGrande(p){
   const tr=tramosDe(p), vis=recortar(tr), dlg=$('#dlgG');
   const filas=tr.map((x,i)=>({x,prev:tr[i-1]})).filter(({x})=>vis.some(v=>v.cambio&&v.d===x.d)).reverse();
   $('#gsheet').innerHTML=`<div class="head"><h2 id="gtitle">${esc(p.d)}</h2><button class="close" id="gclose" aria-label="Cerrar">×</button></div>
-    ${chipsRango(tr)}<div class="res">${resumenHTML(vis)}</div><div class="graf"></div><div class="lec"></div>${extremosHTML(tr)}
+    ${chipsRango(tr)}
+    <div class="fechas"><label class="fld"><span>Desde</span><input type="date" id="gd" min="${iso(tr[0].d)}" max="${iso(tr[tr.length-1].h)}" value="${iso(vis[0].d)}"></label>
+      <label class="fld"><span>Hasta</span><input type="date" id="gh" min="${iso(tr[0].d)}" max="${iso(tr[tr.length-1].h)}" value="${iso(vis[vis.length-1].h)}"></label></div>
+    <div class="res">${resumenHTML(vis)}</div><div class="graf"></div><div class="lec"></div>${extremosHTML(tr)}
+    ${tr[0].d<aT('2026-10-15')?'<div class="note">Antes del 15/10/2026 hay un precio por semana, así que la fecha exacta de cada cambio puede variar unos días.</div>':''}
     <h3>Precios registrados</h3>
     ${filas.length?`<table class="camb"><tbody>${filas.map(({x,prev})=>`<tr><td>${fechaL(x.d)}</td><td>${fmt.format(x.v)}</td><td class="${prev?(x.v>prev.v?'mal':'ok'):''}">${prev?deltaTxt(prev.v,x.v):'primer registro'}</td></tr>`).join('')}</tbody></table>`:'<div class="note">Ningún precio nuevo en este período.</div>'}`;
   if(!dlg.open) dlg.showModal();
@@ -608,6 +619,11 @@ function abrirGrande(p){
   pintar(); dlg._pintar=pintar;
   $('#gclose').onclick=()=>dlg.close();
   conRangos($('#gsheet'),()=>abrirGrande(p));
+  $('#gd').onchange=$('#gh').onchange=()=>{
+    const a=$('#gd'), b=$('#gh');
+    if(!a.value||!b.value||!a.validity.valid||!b.validity.valid||a.value>=b.value) return;
+    libre=[aT(a.value),aT(b.value)]; abrirGrande(p);
+  };
 }
 $('#dlgG').addEventListener('close',()=>{if(histActual&&$('#dlg').open)drawHistory(histActual)});
 addEventListener('resize',()=>{ if($('#dlgG').open) $('#dlgG')._pintar?.(); else if($('#dlg').open&&histActual&&$('#hist')) drawHistory(histActual); });

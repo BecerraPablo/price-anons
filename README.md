@@ -10,7 +10,7 @@ Buscador de precios de una sucursal de supermercado, con datos abiertos de
 - "% Promos" muestra solo productos en promoción. Cada tarjeta muestra el precio por
   kg / l / unidad (calculado de la presentación) y "Ordenar por kg / l" ordena por eso.
 - Historial por producto: gráfico con el monto de cada precio nuevo, vista en grande,
-  períodos (1 semana, 1 mes, 2 meses…) y mayor y menor precio histórico con su fecha.
+  períodos (semana, mes, 6 meses, año, todo o fechas a elección) y mayor y menor precio histórico con su fecha.
 - Lista de compras con cantidad, % de descuento y precio editable por producto, % general
   y presupuesto. Favoritos con ★. Se guardan en el navegador; "Pasar a otro dispositivo"
   genera un enlace que los copia a otro celular o PC.
@@ -47,6 +47,12 @@ Prueba local con un paquete ya descargado (zip o carpeta):
 ```
 CADENA="..." LOCALIDAD="..." SEPA_ZIP=ruta/al/paquete python scripts/actualizar.py
 ```
+
+## Historial previo
+
+El historial es diario desde el 15/10/2026. `scripts/historial_previo.py` lo completa hacia
+atrás, hasta agosto de 2024, con un paquete por semana del espejo público. Corre dos veces
+por día de a 5 semanas (`historial-previo.yml`) y se detiene solo al terminar.
 
 ## Imágenes
 
