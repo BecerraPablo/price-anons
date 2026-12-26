@@ -14,4 +14,10 @@ Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4
   historial: 0 cambios de precio registrados
 OK: 5798 productos guardados (2026-12-23)
 
-Las fotos ya se buscaron hoy; no se repite.
+Productos: 5798 · con foto: 5106 · a buscar hoy: 9 sin foto + 678 para refrescar
+  100/400 · encontradas 91
+  200/400 · encontradas 191
+  300/400 · encontradas 291
+  400/400 · encontradas 391
+Hoy: 391 encontradas de 400 búsquedas, 8 fotos cambiaron (1074 s, 0 errores de red)
+Cobertura total: 5106 de 5798 (88%)
