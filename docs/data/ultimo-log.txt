@@ -1,7 +1,7 @@
 Consultando el portal oficial...
-  intento 1/2 falló: curl: (28) Connection timed out after 15001 milliseconds
-  intento 2/2 falló: curl: (28) Connection timed out after 15002 milliseconds
-  el portal oficial no responde (curl: (28) Connection timed out after 15002 milliseconds); uso el espejo
+  intento 1/2 falló: curl: (28) Connection timed out after 15002 milliseconds
+  intento 2/2 falló: curl: (28) Connection timed out after 15003 milliseconds
+  el portal oficial no responde (curl: (28) Connection timed out after 15003 milliseconds); uso el espejo
 Espejo: 2026-12-23  1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-fcccad96-f154-4c07-98d4-60f27e3c6340-sepa_miercoles.zip-repackaged.tar.zst
 Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-fcccad96-f154-4c07-98d4-60f27e3c6340-sepa_miercoles.zip-repackaged.tar.zst
   listo: 61 MB
@@ -14,4 +14,10 @@ Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4
   historial: 0 cambios de precio registrados
 OK: 5798 productos guardados (2026-12-23)
 
-Las fotos ya se buscaron hoy; no se repite.
+Productos: 5798 · con foto: 5106 · a buscar hoy: 12 sin foto + 607 para refrescar
+  100/400 · encontradas 88
+  200/400 · encontradas 188
+  300/400 · encontradas 287
+  400/400 · encontradas 387
+Hoy: 387 encontradas de 400 búsquedas, 3 fotos cambiaron (1021 s, 0 errores de red)
+Cobertura total: 5106 de 5798 (88%)
