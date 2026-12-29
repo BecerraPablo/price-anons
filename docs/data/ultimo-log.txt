@@ -1,23 +1,26 @@
 Consultando el portal oficial...
-  intento 1/2 falló: curl: (28) Connection timed out after 15001 milliseconds
-  intento 2/2 falló: curl: (28) Connection timed out after 15002 milliseconds
-  el portal oficial no responde (curl: (28) Connection timed out after 15002 milliseconds); uso el espejo
-Espejo: 2026-12-23  1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-fcccad96-f154-4c07-98d4-60f27e3c6340-sepa_miercoles.zip-repackaged.tar.zst
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-fcccad96-f154-4c07-98d4-60f27e3c6340-sepa_miercoles.zip-repackaged.tar.zst
-  listo: 61 MB
-  16 carpetas con CSV y 0 zips en el paquete
+  recurso: 2026-12-28  Precios SEPA Minoristas lunes, 2026-12-28
+  recurso: 2026-12-27  Precios SEPA Minoristas domingo, 2026-12-27
+  recurso: 2026-12-26  Precios SEPA Minoristas sabado, 2026-12-26
+  recurso: 2026-12-25  Precios SEPA Minoristas viernes, 2026-12-25
+  recurso: 2026-12-24  Precios SEPA Minoristas jueves, 2026-12-24
+  recurso: 2026-12-23  Precios SEPA Minoristas miercoles, 2026-12-23
+  recurso: 2026-12-22  Precios SEPA Minoristas martes, 2026-12-22
+Descargando https://datos.produccion.gob.ar/dataset/6f47ec76-d1ce-4e34-a7e1-621fe9b1d0b5/resource/0a9069a9-06e8-4f98-874d-da5578693290/download/sepa_lunes.zip
+  listo: 305 MB
+  13 zips internos en sepa.zip
   cadena encontrada
   sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
   sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1024168
-  productos de la sucursal: 5798  descartados: 48
-  historial: 0 cambios de precio registrados
-OK: 5798 productos guardados (2026-12-23)
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1010540
+  productos de la sucursal: 5599  descartados: 50
+  historial: 118 cambios de precio registrados
+OK: 5599 productos guardados (2026-12-28)
 
-Productos: 5798 · con foto: 5106 · a buscar hoy: 32 sin foto + 531 para refrescar
-  100/400 · encontradas 68
-  200/400 · encontradas 168
-  300/400 · encontradas 268
-  400/400 · encontradas 368
-Hoy: 368 encontradas de 400 búsquedas, 6 fotos cambiaron (1257 s, 0 errores de red)
-Cobertura total: 5106 de 5798 (88%)
+Productos: 5599 · con foto: 4807 · a buscar hoy: 137 sin foto + 456 para refrescar
+  100/400 · encontradas 87
+  200/400 · encontradas 166
+  300/400 · encontradas 266
+  400/400 · encontradas 366
+Hoy: 366 encontradas de 400 búsquedas, 3 fotos cambiaron (1149 s, 0 errores de red)
+Cobertura total: 4910 de 5599 (88%)
