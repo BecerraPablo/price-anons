@@ -1,56 +1,93 @@
-== 2025-03-20
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-14ecb750-9540-4238-b023-a9008bf26117-sepa_jueves.zip-repackaged.tar.zst
-  listo: 45 MB
-  28 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2025-03-19
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-3b452574-ed36-4cee-815b-c3311e7bbd3e-sepa_miercoles.zip-repackaged.tar.zst
-  listo: 43 MB
-  28 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2025-03-18
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-e96f8d6e-826d-49dc-a805-4e7feb3b9e9b-sepa_martes.zip-repackaged.tar.zst
-  listo: 41 MB
-  27 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2025-03-13
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-0de0d0f1-f779-4e63-8435-8fb50ee5c035-sepa_jueves.zip-repackaged.tar.zst
-  listo: 48 MB
-  28 carpetas con CSV y 0 zips en el paquete
-  cadena encontrada
-  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
-  sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 836227
-  productos de la sucursal: 5292  descartados: 34
-  540 precios distintos agregados
-== 2025-03-06
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-e83ab406-3911-466a-aabe-3b4369f456ba-sepa_jueves.zip-repackaged.tar.zst
-  listo: 47 MB
-  27 carpetas con CSV y 0 zips en el paquete
-  cadena encontrada
-  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
-  sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 833783
-  productos de la sucursal: 5397  descartados: 33
-  496 precios distintos agregados
-== 2025-02-27
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-737824fc-2268-4758-b66e-180a9dac53c8-sepa_jueves.zip-repackaged.tar.zst
-  listo: 48 MB
-  30 carpetas con CSV y 0 zips en el paquete
-  cadena encontrada
-  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
-  sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 839068
-  productos de la sucursal: 5446  descartados: 40
-  276 precios distintos agregados
-== 2025-02-20
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-0c628fdf-8a3f-4d9a-89d3-102d91e66091-sepa_jueves.zip-repackaged.tar.zst
-  listo: 43 MB
+== 2025-02-13
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-b51632b2-52a2-434c-abde-83a4028d98a3-sepa_jueves.zip-repackaged.tar.zst
+  listo: 42 MB
   29 carpetas con CSV y 0 zips en el paquete
   cadena encontrada
   sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
   sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 833989
-  productos de la sucursal: 5480  descartados: 36
-  340 precios distintos agregados
-Llega hasta 2025-02-20 · 68 semanas · fallas: 6
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 818805
+  productos de la sucursal: 5387  descartados: 39
+  232 precios distintos agregados
+== 2025-02-06
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-99277cd9-10d8-46d0-ba7f-5ab231a3cbf5-sepa_jueves.zip-repackaged.tar.zst
+  listo: 160 MB
+  0 carpetas con CSV y 29 zips en el paquete
+  0 zips internos en sepa_1_comercio-sepa-16_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-12_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-8_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-3_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-3001_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-19_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-47_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-36_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-9_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-13_2025-02-06_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-15_2025-02-06_09-05-12.zip
+  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
+  sucursales encontradas: 1
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 815314
+  productos de la sucursal: 5269  descartados: 38
+  487 precios distintos agregados
+== 2025-01-30
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-3d847117-0aeb-4ce4-a0ff-bc5e1076e056-sepa_jueves.zip-repackaged.tar.zst
+  listo: 39 MB
+  26 carpetas con CSV y 0 zips en el paquete
+  cadena encontrada
+  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
+  sucursales encontradas: 1
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 818271
+  productos de la sucursal: 5268  descartados: 40
+  303 precios distintos agregados
+== 2025-01-23
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-737361a1-72e4-4f05-a4d4-6bc2d6a599ca-sepa_jueves.zip-repackaged.tar.zst
+  listo: 158 MB
+  0 carpetas con CSV y 29 zips en el paquete
+  0 zips internos en sepa_1_comercio-sepa-19_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-3001_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-2007_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-2011_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-24_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-2000_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-36_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-6_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-9_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-2004_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-23_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_2_comercio-sepa-2013_2025-01-23_01-05-08.zip
+  0 zips internos en sepa_1_comercio-sepa-13_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-3_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-5_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-2005_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-15_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-47_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-1003_2025-01-23_09-05-11.zip
+  0 zips internos en sepa_1_comercio-sepa-2013_2025-01-23_09-05-11.zip
+  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
+  sucursales encontradas: 1
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 815806
+  productos de la sucursal: 5153  descartados: 37
+  357 precios distintos agregados
+== 2025-01-16
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-0785d70d-a55c-4db1-b138-bc933b9f8be4-sepa_jueves.zip-repackaged.tar.zst
+  listo: 133 MB
+  0 carpetas con CSV y 28 zips en el paquete
+  0 zips internos en sepa_1_comercio-sepa-4_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-8_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-19_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_2_comercio-sepa-3001_2025-01-16_01-05-07.zip
+  0 zips internos en sepa_1_comercio-sepa-2004_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-3_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-16_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-2000_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-1001_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-2013_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-6_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_2_comercio-sepa-2013_2025-01-16_01-05-07.zip
+  0 zips internos en sepa_1_comercio-sepa-36_2025-01-16_09-05-12.zip
+  0 zips internos en sepa_1_comercio-sepa-21_2025-01-16_09-05-12.zip
+  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
+  sucursales encontradas: 1
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 826051
+  productos de la sucursal: 5261  descartados: 39
+  193 precios distintos agregados
+Llega hasta 2025-01-16 · 73 semanas · fallas: 6
