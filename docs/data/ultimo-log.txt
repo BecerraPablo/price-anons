@@ -1,17 +1,23 @@
 Consultando el portal oficial...
-  intento 1/2 falló: curl: (22) The requested URL returned error: 403
-  intento 2/2 falló: curl: (22) The requested URL returned error: 403
-  el portal oficial no responde (curl: (22) The requested URL returned error: 403); uso el espejo
-Espejo: 2026-12-29  9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-6929882c-1e14-4459-bd0b-5e6a5e81e1fa-sepa_martes.zip-repackaged.tar.zst
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-6929882c-1e14-4459-bd0b-5e6a5e81e1fa-sepa_martes.zip-repackaged.tar.zst
-  listo: 59 MB
-  14 carpetas con CSV y 0 zips en el paquete
+  intento 1/2 falló: curl: (28) Connection timed out after 15002 milliseconds
+  intento 2/2 falló: curl: (28) Connection timed out after 15002 milliseconds
+  el portal oficial no responde (curl: (28) Connection timed out after 15002 milliseconds); uso el espejo
+Espejo: 2026-12-30  1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-e5e6e717-8000-4d45-9fc3-b2895661c1e7-sepa_miercoles.zip-repackaged.tar.zst
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-e5e6e717-8000-4d45-9fc3-b2895661c1e7-sepa_miercoles.zip-repackaged.tar.zst
+  listo: 60 MB
+  15 carpetas con CSV y 0 zips en el paquete
   cadena encontrada
   sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
   sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1011270
-  productos de la sucursal: 5512  descartados: 49
-  historial: 0 cambios de precio registrados
-OK: 5512 productos guardados (2026-12-29)
+  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 1010484
+  productos de la sucursal: 5672  descartados: 43
+  historial: 46 cambios de precio registrados
+OK: 5672 productos guardados (2026-12-30)
 
-Las fotos ya se buscaron hoy; no se repite.
+Productos: 5672 · con foto: 4741 · a buscar hoy: 415 sin foto + 366 para refrescar
+  100/400 · encontradas 96
+  200/400 · encontradas 192
+  300/400 · encontradas 232
+  400/400 · encontradas 244
+Hoy: 244 encontradas de 400 búsquedas, 0 fotos cambiaron (1956 s, 0 errores de red)
+Cobertura total: 4985 de 5672 (88%)
