@@ -1,82 +1,76 @@
-== 2025-01-09
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-9d2f041a-184c-4f5c-8e90-979faae4a482-sepa_jueves.zip-repackaged.tar.zst
-  listo: 149 MB
-  0 carpetas con CSV y 27 zips en el paquete
-  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
-  sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 831499
-  productos de la sucursal: 5343  descartados: 38
-  622 precios distintos agregados
-== 2025-01-02
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-36f77448-6149-432e-94b5-5569d574fb02-sepa_jueves.zip-repackaged.tar.zst
-  listo: 185 MB
-  0 carpetas con CSV y 38 zips en el paquete
-  0 zips internos en sepa_1_comercio-sepa-2013_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-63_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-2011_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-19_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-3001_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-61_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_2_comercio-sepa-3001_2025-01-02_01-05-08.zip
-  0 zips internos en sepa_1_comercio-sepa-4_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-66_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-2005_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-21_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-2007_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-16_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-3_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-10_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_1_comercio-sepa-47_2025-01-02_09-05-11.zip
-  0 zips internos en sepa_2_comercio-sepa-62_2025-01-02_01-05-08.zip
-  0 zips internos en sepa_1_comercio-sepa-9_2025-01-02_09-05-11.zip
-  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
-  sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 833834
-  productos de la sucursal: 5426  descartados: 33
-  461 precios distintos agregados
-== 2024-12-26
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-2f519e84-e00a-4e29-81de-d6fd080096f9-sepa_jueves.zip-repackaged.tar.zst
+== 2024-12-05
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-c5cb055f-a715-4583-8d53-5cd1c79294a8-sepa_jueves.zip-repackaged.tar.zst
+  listo: 35 MB
+  25 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-12-04
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-d4cb9d6f-3474-40a1-9be1-dc717355cf0b-sepa_miercoles.zip-repackaged.tar.zst
+  listo: 40 MB
+  27 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-12-03
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-f38edadc-289f-423f-86f9-66f7d0b21553-sepa_martes.zip-repackaged.tar.zst
+  listo: 39 MB
+  27 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-28
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-2a670eba-aad2-4c35-b152-6f9dd4565e1c-sepa_jueves.zip-repackaged.tar.zst
+  listo: 39 MB
+  27 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-27
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-2f140b30-c2c9-4445-8a71-60e84a6c90bd-sepa_miercoles.zip-repackaged.tar.zst
+  listo: 40 MB
+  28 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-26
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-d5767cb1-dc30-42fb-8416-b3d81160bcd0-sepa_martes.zip-repackaged.tar.zst
   listo: 37 MB
+  24 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-21
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-e500af1b-74d9-454b-869e-228ad62c57a3-sepa_jueves.zip-repackaged.tar.zst
+  listo: 37 MB
+  24 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-20
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-db7f984a-99e2-426a-aa3c-9267ac0a8367-sepa_miercoles.zip-repackaged.tar.zst
+  listo: 37 MB
+  24 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-19
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-6e0263e3-446c-4f2c-ad50-beb3336f4d24-sepa_martes.zip-repackaged.tar.zst
+  listo: 36 MB
+  23 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-14
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-eab3219a-d6b1-4146-b8b2-d93a54759e4d-sepa_jueves.zip-repackaged.tar.zst
+  listo: 37 MB
+  23 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-13
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-79397bc1-eede-4995-9f27-d8240e74a701-sepa_miercoles.zip-repackaged.tar.zst
+  listo: 37 MB
+  24 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-12
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-dd735438-1251-4a40-af04-74c8a37cab7e-sepa_martes.zip-repackaged.tar.zst
+  listo: 37 MB
+  24 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-07
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-48b054f6-722a-40e9-b589-45c1c90d54bd-sepa_jueves.zip-repackaged.tar.zst
+  listo: 37 MB
+  24 carpetas con CSV y 0 zips en el paquete
+  falló: sin datos suficientes de la sucursal
+== 2024-11-06
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-51503815-a8f5-4d51-a827-8897c858aa1b-sepa_miercoles.zip-repackaged.tar.zst
+  listo: 40 MB
   25 carpetas con CSV y 0 zips en el paquete
   falló: sin datos suficientes de la sucursal
-== 2024-12-25
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-2fbb5c2a-864a-4f2e-a96a-ae380dbda6a4-sepa_miercoles.zip-repackaged.tar.zst
-  listo: 31 MB
-  25 carpetas con CSV y 0 zips en el paquete
+== 2024-11-05
+Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-9ace80f6-d52c-472d-aee4-b6c69d10088f-sepa_martes.zip-repackaged.tar.zst
+  listo: 37 MB
+  24 carpetas con CSV y 0 zips en el paquete
   falló: sin datos suficientes de la sucursal
-== 2024-12-24
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-2fbb5c2a-864a-4f2e-a96a-ae380dbda6a4-sepa_martes.zip-repackaged.tar.zst
-  listo: 38 MB
-  27 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2024-12-19
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-4fd9547a-fb1b-4900-a0c5-51d52ab96085-sepa_jueves.zip-repackaged.tar.zst
-  listo: 33 MB
-  27 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2024-12-18
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-74aee6bc-b042-478d-b9d3-f7bced9cd0d0-sepa_miercoles.zip-repackaged.tar.zst
-  listo: 32 MB
-  26 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2024-12-17
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-0bbb3d5f-808f-4e57-b275-d76e743b24be-sepa_martes.zip-repackaged.tar.zst
-  listo: 38 MB
-  27 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2024-12-12
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/d076720f-a7f0-4af8-b1d6-1b99d5a90c14-revID-454ab4b4-75f6-4b0b-9ffa-32aa5dcfc8db-sepa_jueves.zip-repackaged.tar.zst
-  listo: 33 MB
-  26 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2024-12-11
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/1e92cd42-4f94-4071-a165-62c4cb2ce23c-revID-a6f0a186-1475-461d-93cf-114d3a6fee8d-sepa_miercoles.zip-repackaged.tar.zst
-  listo: 38 MB
-  26 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-== 2024-12-10
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/9dc06241-cc83-44f4-8e25-c9b1636b8bc8-revID-6acf110f-749b-4790-bfcd-4d87dd46166a-sepa_martes.zip-repackaged.tar.zst
-  listo: 38 MB
-  25 carpetas con CSV y 0 zips en el paquete
-  falló: sin datos suficientes de la sucursal
-Llega hasta 2025-01-02 · 75 semanas · fallas: 15
+Llega hasta 2025-01-02 · 75 semanas · fallas: 30
