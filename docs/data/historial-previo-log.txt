@@ -1,12 +1,1 @@
-== 2024-08-21
-Descargando https://f004.backblazeb2.com/file/precios-justos-datasets/4d35b6b1-dc34-47d3-8a26-76dc45d2fb88-revID-b32c77b9-7154-43b9-b483-eb930341dc03-precios_21.08.2024.zip-repackaged.tar.zst
-  listo: 39 MB
-  29 carpetas con CSV y 0 zips en el paquete
-  cadena encontrada
-  sucursales.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'sucursales_nombre', 'sucursales_tipo', 'sucursales_calle', 'sucursales_numero', 'sucursales_latitud', 'sucursales_longitud', 'sucursales_observaciones', 'sucursales_barrio', 'sucursales_codigo_postal', 'sucursales_localidad', 'sucursales_provincia', 'sucursales_lunes_horario_atencion', 'sucursales_martes_horario_atencion', 'sucursales_miercoles_horario_atencion', 'sucursales_jueves_horario_atencion', 'sucursales_viernes_horario_atencion', 'sucursales_sabado_horario_atencion', 'sucursales_domingo_horario_atencion']
-  sucursales encontradas: 1
-  productos.csv columnas: ['id_comercio', 'id_bandera', 'id_sucursal', 'id_producto', 'productos_ean', 'productos_descripcion', 'productos_cantidad_presentacion', 'productos_unidad_medida_presentacion', 'productos_marca', 'productos_precio_lista', 'productos_precio_referencia', 'productos_cantidad_referencia', 'productos_unidad_medida_referencia', 'productos_precio_unitario_promo1', 'productos_leyenda_promo1', 'productos_precio_unitario_promo2', 'productos_leyenda_promo2']  filas totales: 833190
-  productos de la sucursal: 5543  descartados: 33
-  439 precios distintos agregados
-Historial previo completo.
-Llega hasta 2024-08-21 · 81 semanas · fallas: 46
+El historial previo ya está completo.
